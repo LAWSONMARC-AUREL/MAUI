@@ -1,4 +1,7 @@
-﻿namespace Tp1
+﻿
+using System.Text.RegularExpressions;
+
+namespace Tp1
 {
     public partial class MainPage : ContentPage
     {
@@ -9,7 +12,13 @@
             InitializeComponent();
         }
 
-        private void OnCounterClicked(object sender, EventArgs e)
+        private void entNuméro_TextChanged(object sender, TextChangedEventArgs e)
+        {
+            Regex exp = new Regex(@"0[1-9](\.?[0-9]{2}){4}");
+            butAppeler.IsEnabled = exp.IsMatch(entNuméro.Text);
+        }
+
+        /*private void OnCounterClicked(object sender, EventArgs e)
         {
             count++;
 
@@ -20,6 +29,7 @@
 
             SemanticScreenReader.Announce(CounterBtn.Text);
         }
+        */
     }
 
 }
