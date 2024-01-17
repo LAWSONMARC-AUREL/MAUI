@@ -22,6 +22,7 @@ namespace Tp1
         {
             if (PhoneDialer.Default.IsSupported)
             {
+                App.NumérosAppelés.Add(entNuméro.Text);
                 PhoneDialer.Default.Open(entNuméro.Text);
             }
             else
