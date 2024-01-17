@@ -31,6 +31,8 @@
                 x:Name="butAppeler"
                 Text="Appelez-moi" 
                 IsEnabled="False"
+                SemanticProperties.Hint="Déclenche l'appel"
+                Clicked="butAppeler_Clicked"
                 HorizontalOptions="Fill" />
         </VerticalStackLayout>
     </ScrollView>
