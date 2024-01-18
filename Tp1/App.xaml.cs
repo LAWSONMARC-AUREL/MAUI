@@ -6,7 +6,7 @@ namespace Tp1
 
     {
         public static ObservableCollection<string>? NumérosAppelés { get; set; }
-        public const string NUMEROS_TELEPHONE = ""; 
+        public const string NUMEROSTELEPHONE = "numerostelephone"; 
         public App()
         {
             InitializeComponent();
@@ -15,27 +15,26 @@ namespace Tp1
 
             MainPage = new AppShell();
         }
-        
-        protected override void OnStart()
-        {
-            if(Preferences.ContainsKey(NUMEROS_TELEPHONE))
-            {
-                string numero_appeles_string = String.Join(';', NumérosAppelés);
-                numero_appeles_string = Preferences.Get(NUMEROS_TELEPHONE, string.Empty);
-                string[] historique_num= numero_appeles_string.Split(';');
 
-                foreach(string num_called in  historique_num)
+        protected override void OnStart()
+        {   if(Preferences.ContainsKey(NUMEROSTELEPHONE))
+            {
+                string numero_appeles_string = Preferences.Get(NUMEROSTELEPHONE, string.Empty);
+                string[]  history= numero_appeles_string.Split(';');
+                foreach(string str in history)
                 {
-                    NumérosAppelés.Add(num_called);
+                    NumérosAppelés.Add(str);
                 }
 
+
             }
+
         }
 
         protected override void OnSleep()
         {
             string numero_appeles_string = String.Join(';', NumérosAppelés);
-            Preferences.Set(NUMEROS_TELEPHONE, numero_appeles_string);
+            Preferences.Set(NUMEROSTELEPHONE, numero_appeles_string);
 
 
 
