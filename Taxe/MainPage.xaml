@@ -3,20 +3,42 @@
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
              x:Class="Taxe.MainPage">
 
-    <ScrollView>
+    <ScrollView VerticalScrollBarVisibility="Always" HorizontalScrollBarVisibility="Always">
+    
         <VerticalStackLayout
             Padding="30,0"
             Spacing="25">
-            <Label 
-                Text="Prix :"/>
 
-            <Entry 
-                Placeholder="Tapez un prix"/>
+            <HorizontalStackLayout>
+                <Label 
+                    Text="Prix :" VerticalOptions="Center"/>
 
-            <Label 
-                Text="Comprenant (On – T.T.C) ou non (Off – H.T.) la taxe"/>
-            <Switch 
-                IsToggled="False"/>
+                <Entry     
+                    Placeholder="Tapez un prix"/>
+            </HorizontalStackLayout>
+
+            <HorizontalStackLayout>
+                <Label 
+                Text="Comprenant (On – T.T.C) ou non (Off – H.T.) la taxe" VerticalTextAlignment="Center"/>
+                <Switch 
+                    IsToggled="False" />
+            </HorizontalStackLayout>
+
+            <HorizontalStackLayout>
+                <Label
+                    Text="Montant de la taxe :"/>
+                <Label
+                    Text="---"/>
+            </HorizontalStackLayout>
+
+            <HorizontalStackLayout>
+                <Label
+                    Text="Montant de la taxe :"/>
+                <Label
+                    Text="---"/>
+            </HorizontalStackLayout>
+                
+    
             <Label
                 Text="Montant de la taxe"/>
             <Label
@@ -29,7 +51,7 @@
                 Text="Taux de la taxe (%)"/>
             <Label 
                 Text="20%"/>
-            <Slider
+            <Slider WidthRequest="300"
                 Minimum="0"
                 Maximum="100"
                 Value="20"/>
@@ -45,3 +67,24 @@
     </ScrollView>
 
 </ContentPage>
+
+<!--
+   <Grid>
+     <Grid.RowDefinitions>
+         <RowDefinition></RowDefinition>
+         <RowDefinition></RowDefinition>
+         <RowDefinition></RowDefinition>
+     </Grid.RowDefinitions>
+     <Grid.ColumnDefinitions>
+         <ColumnDefinition Width="100"></ColumnDefinition>
+         <ColumnDefinition Width="100"></ColumnDefinition>
+         <ColumnDefinition Width="100"></ColumnDefinition>
+
+     </Grid.ColumnDefinitions>
+     <Label Grid.Column="0" Grid.Row="0" Text="0"/>
+     <Label Grid.Column="1" Grid.Row="1" Text="1"/>
+     <Label Grid.Column="2" Grid.Row="2" Text="2"/>
+
+ </Grid>
+     
+ -->
