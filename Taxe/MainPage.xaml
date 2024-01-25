@@ -5,65 +5,80 @@
 
     <ScrollView VerticalScrollBarVisibility="Always" HorizontalScrollBarVisibility="Always">
     
-        <VerticalStackLayout
+        <StackLayout
             Padding="30,0"
             Spacing="25">
 
-            <HorizontalStackLayout>
+            <StackLayout Orientation="Horizontal" Spacing="6">
                 <Label 
                     Text="Prix :" VerticalOptions="Center"/>
 
                 <Entry     
-                    Placeholder="Tapez un prix"/>
-            </HorizontalStackLayout>
+                    Placeholder="Tapez un prix"
+                    HorizontalOptions="FillAndExpand"/>
+            </StackLayout>
 
-            <HorizontalStackLayout>
+            <HorizontalStackLayout Spacing="15">
                 <Label 
                 Text="Comprenant (On – T.T.C) ou non (Off – H.T.) la taxe" VerticalTextAlignment="Center"/>
                 <Switch 
                     IsToggled="False" />
             </HorizontalStackLayout>
 
-            <HorizontalStackLayout>
+            <HorizontalStackLayout Spacing="6">
                 <Label
                     Text="Montant de la taxe :"/>
                 <Label
                     Text="---"/>
             </HorizontalStackLayout>
 
-            <HorizontalStackLayout>
+            <HorizontalStackLayout Spacing="6">
                 <Label
                     Text="Montant de la taxe :"/>
                 <Label
                     Text="---"/>
             </HorizontalStackLayout>
+
+
+            <HorizontalStackLayout Spacing="6">
+                <Label
+                    Text="Total :"/>
+                <Label
+                    Text="---"/>
+            </HorizontalStackLayout>
+            <StackLayout Orientation="Vertical" VerticalOptions="EndAndExpand">
+                <HorizontalStackLayout Spacing="6">
+                    <Label 
+                        Text="Taux de la taxe (%)"/>
+                    <Label 
+                        Text="20%"/>
+                </HorizontalStackLayout>
+                <StackLayout>
+                    <Slider 
+                        HorizontalOptions="FillAndExpand"
+                        Minimum="0"
+                        Maximum="100"
+                        Value="20"/>
+                </StackLayout>
                 
-    
-            <Label
-                Text="Montant de la taxe"/>
-            <Label
-                Text="---"/>
-            <Label
-                Text="Total :"/>
-            <Label
-                Text="---"/>
-            <Label 
-                Text="Taux de la taxe (%)"/>
-            <Label 
-                Text="20%"/>
-            <Slider WidthRequest="300"
-                Minimum="0"
-                Maximum="100"
-                Value="20"/>
 
-            <Button
-                Text="15 %"/>
-            <Button
-                Text="20 %"/>
+
+                <StackLayout Orientation="Horizontal" Spacing="15" Margin="0,0,0,15">
+                    <Button
+                         HorizontalOptions="FillAndExpand"
+                         Text="15 %"/>
+                    <Button
+                         HorizontalOptions="FillAndExpand"
+                        Text="20 %"/>
+
+                </StackLayout>
+            </StackLayout>
+            
+            
 
 
 
-        </VerticalStackLayout>
+        </StackLayout>
     </ScrollView>
 
 </ContentPage>
