@@ -70,11 +70,13 @@
                     <Button
                          HorizontalOptions="FillAndExpand"
                          Text="15 %"
-                        x:Name="but15Pourcent"/>
+                         x:Name="but15Pourcent"
+                         Clicked="button15"/>
                     <Button
                          HorizontalOptions="FillAndExpand"
                         Text="20 %"
-                        x:Name="but20Pourcent"/>
+                        x:Name="but20Pourcent"
+                        Clicked="button20"/>
 
                 </StackLayout>
             </StackLayout>

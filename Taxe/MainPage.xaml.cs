@@ -51,6 +51,16 @@ namespace Taxe
             Calculer();
         }
 
+        private void button15(object sender,EventArgs e) 
+        {
+            slTauxTaxe.Value = 15.0;
+        }
+
+        private void button20(object sender,EventArgs e)
+        {
+            slTauxTaxe.Value = 20.0;
+        }
+
 
 
     }
