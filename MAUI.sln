@@ -5,7 +5,9 @@ VisualStudioVersion = 17.8.34330.188
 MinimumVisualStudioVersion = 10.0.40219.1
 Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "Tp1", "Tp1\Tp1.csproj", "{E9F8D49D-5172-4D30-BB30-077F7CD22969}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Taxe", "Taxe\Taxe.csproj", "{3F959A2B-447D-47BC-A20B-8F8C78F2CB68}"
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "Taxe", "Taxe\Taxe.csproj", "{3F959A2B-447D-47BC-A20B-8F8C78F2CB68}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "TaxeLibrary", "TaxeLibrary\TaxeLibrary.csproj", "{54878E5C-9340-4827-8F52-6C819E27E4D8}"
 EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
@@ -25,6 +27,10 @@ Global
 		{3F959A2B-447D-47BC-A20B-8F8C78F2CB68}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{3F959A2B-447D-47BC-A20B-8F8C78F2CB68}.Release|Any CPU.Build.0 = Release|Any CPU
 		{3F959A2B-447D-47BC-A20B-8F8C78F2CB68}.Release|Any CPU.Deploy.0 = Release|Any CPU
+		{54878E5C-9340-4827-8F52-6C819E27E4D8}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{54878E5C-9340-4827-8F52-6C819E27E4D8}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{54878E5C-9340-4827-8F52-6C819E27E4D8}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{54878E5C-9340-4827-8F52-6C819E27E4D8}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE
