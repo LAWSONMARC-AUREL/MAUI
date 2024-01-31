@@ -59,7 +59,8 @@
                         Minimum="0"
                         Maximum="100"
                         Value="20"
-                        x:Name="slTauxTaxe"/>
+                        x:Name="slTauxTaxe"
+                        ValueChanged="NewsliderValue"/>
                 </StackLayout>
                 
 

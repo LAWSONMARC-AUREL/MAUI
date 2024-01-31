@@ -1,4 +1,6 @@
-﻿namespace Taxe
+﻿using Windows.ApplicationModel.VoiceCommands;
+
+namespace Taxe
 {
     public partial class MainPage : ContentPage
     {
@@ -35,6 +37,12 @@
 
         private void NewPrice(object sender, EventArgs e)
         {
+            Calculer();
+        }
+
+        private void NewsliderValue(object sender,EventArgs e)
+        {
+            lblTauxTaxe.Text= slTauxTaxe.Value.ToString();
             Calculer();
         }
 
