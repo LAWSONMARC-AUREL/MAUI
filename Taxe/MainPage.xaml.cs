@@ -22,7 +22,7 @@ namespace Taxe
                 lblTauxTaxe.Text = "---";
                 lblTotal.Text = "---";
             }
-            else if(swTaxeIncluse.IsToggled)
+            else if(!swTaxeIncluse.IsToggled)
             {
                lblTaxe.Text  =(prixHt * tauxTaxe).ToString();
                 lblTotal.Text = (prixHt + prixHt * tauxTaxe).ToString();
@@ -46,7 +46,13 @@ namespace Taxe
             Calculer();
         }
 
-        
+        private void NewToggleValue(object sender,EventArgs e)
+        {
+            Calculer();
+        }
+
+
+
     }
 
 }
