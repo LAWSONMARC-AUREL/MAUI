@@ -9,6 +9,35 @@
             InitializeComponent();
         }
 
+        private void Calculer()
+        {
+            double tauxTaxe = slTauxTaxe.Value / 100.0;
+            double taxe;
+            double total;
+            double prixHt;
+            if (String.IsNullOrEmpty(entPrix.Text) || !double.TryParse(entPrix.Text, out prixHt))
+            {
+                lblTauxTaxe.Text = "---";
+                lblTotal.Text = "---";
+            }
+            else if(swTaxeIncluse.IsToggled)
+            {
+               lblTaxe.Text  =(prixHt * tauxTaxe).ToString();
+                lblTotal.Text = (prixHt + prixHt * tauxTaxe).ToString();
+            }
+            else
+            {
+                lblTaxe.Text = (prixHt * tauxTaxe / (1 + tauxTaxe)).ToString();
+                lblTotal.Text = prixHt.ToString();
+            }
+           
+        }
+
+        private void NewPrice(object sender, EventArgs e)
+        {
+            Calculer();
+        }
+
         
     }
 
