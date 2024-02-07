@@ -1,5 +1,7 @@
 ﻿
 
+using TaxeLibrary.ViewModel;
+
 namespace Taxe
 {
     public partial class MainPage : ContentPage
@@ -9,7 +11,10 @@ namespace Taxe
         public MainPage()
         {
             InitializeComponent();
+            BindingContext = new VMCalculTaxe();
         }
+
+
 
         private void Calculer()
         {

@@ -49,7 +49,7 @@
                     <Label 
                         Text="Taux de la taxe (%)"/>
                     <Label 
-                        Text="20%"
+                        Text="{Binding TauxTaxeAffiché}"
                         />
                 </HorizontalStackLayout>
                 <StackLayout>
@@ -57,7 +57,7 @@
                         HorizontalOptions="FillAndExpand"
                         Minimum="0"
                         Maximum="100"
-                        Value="20"
+                        Value="{Binding TauxTaxe}"
                         />
                 </StackLayout>
                 

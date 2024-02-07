@@ -13,6 +13,6 @@ namespace TaxeLibrary.ViewModel
         public double TauxTaxe { get { return _cTaxe.TauxTaxe * 100;  } set { _cTaxe.TauxTaxe = value / 100; }}
         public string TauxTaxeAffiché { get { return String.Format("{0:F2} %", TauxTaxe); } }
 
-
+        
     }
 }
