@@ -8,10 +8,76 @@ namespace TaxeLibrary
 {
     public class CalculTaxe
     {
-        public double TauxTaxe { get; set; }
-        public double PrixHT { get; set; }
-        public double PrixTTC { get; set; }
-        public double Taxe { get; }
+        private double taxe;
+        public double Taxe
+        {
+            get { return taxe; }
+            private set
+            {
+                if (value != taxe)
+                {
+                    taxe = value;
+                }
+            }
+        }
 
+        private double tauxtaxe;
+        public double TauxTaxe
+        {
+            get { return tauxtaxe; }
+            set
+            {
+                if (value != tauxtaxe)
+                {
+                    tauxtaxe = value;
+
+                    PrixTTC = _PrixHT + _PrixHT * tauxtaxe;
+                    Taxe = _PrixHT * tauxtaxe;
+                }
+            }
+        }
+
+        private double _PrixHT;
+        public double PrixHT
+        {
+            get { return _PrixHT; }
+            set
+            {
+                if (value != _PrixHT)
+                {
+                    _PrixHT = value;
+
+                    Taxe = PrixHT * tauxtaxe;
+                    PrixTTC = _PrixHT + _PrixHT * tauxtaxe;
+                }
+            }
+        }
+
+        private double _PrixTTC;
+        public double PrixTTC
+        {
+            get { return _PrixTTC; }
+            set
+            {
+                if (_PrixTTC != value)
+                {
+                    _PrixTTC = value;
+
+                    Taxe = _PrixTTC * tauxtaxe / (1 + tauxtaxe);
+                    PrixHT = _PrixTTC - taxe;
+                }
+            }
+        }
+
+        public CalculTaxe()
+        {
+            taxe = 15;
+            double d = taxe;
+
+            this.Taxe = 56454;
+            d = this.Taxe;
+
+            TauxTaxe = 0.2;
+        }
     }
 }

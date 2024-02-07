@@ -1,4 +1,4 @@
-﻿using Windows.ApplicationModel.VoiceCommands;
+﻿
 
 namespace Taxe
 {
