@@ -72,11 +72,7 @@ namespace TaxeLibrary
         public CalculTaxe()
         {
             taxe = 15;
-            double d = taxe;
-
             this.Taxe = 56454;
-            d = this.Taxe;
-
             TauxTaxe = 0.2;
         }
     }

@@ -16,8 +16,7 @@
                 <Entry     
                     Placeholder="Tapez un prix"
                     HorizontalOptions="FillAndExpand"
-                    x:Name="entPrix"
-                    TextChanged="NewPrice"/>
+                    />
             </StackLayout>
 
             <HorizontalStackLayout Spacing="15">
@@ -25,8 +24,7 @@
                 Text="Comprenant (On – T.T.C) ou non (Off – H.T.) la taxe" VerticalTextAlignment="Center"/>
                 <Switch 
                     IsToggled="False"
-                    x:Name="swTaxeIncluse"
-                    Toggled="NewToggleValue"/>
+                    />
             </HorizontalStackLayout>
 
             <HorizontalStackLayout Spacing="6">
@@ -34,7 +32,7 @@
                     Text="Montant de la taxe :"/>
                 <Label
                     Text="---"
-                    x:Name="lblTaxe"/>
+                    />
             </HorizontalStackLayout>
 
             <HorizontalStackLayout Spacing="6">
@@ -42,7 +40,7 @@
                     Text="Montant de la total :"/>
                 <Label
                     Text="---"
-                    x:Name="lblTotal"/>
+                    />
             </HorizontalStackLayout>
 
 
@@ -52,7 +50,7 @@
                         Text="Taux de la taxe (%)"/>
                     <Label 
                         Text="20%"
-                        x:Name="lblTauxTaxe"/>
+                        />
                 </HorizontalStackLayout>
                 <StackLayout>
                     <Slider 
@@ -60,8 +58,7 @@
                         Minimum="0"
                         Maximum="100"
                         Value="20"
-                        x:Name="slTauxTaxe"
-                        ValueChanged="NewsliderValue"/>
+                        />
                 </StackLayout>
                 
 
@@ -70,13 +67,11 @@
                     <Button
                          HorizontalOptions="FillAndExpand"
                          Text="15 %"
-                         x:Name="but15Pourcent"
-                         Clicked="button15"/>
+                        />
                     <Button
                          HorizontalOptions="FillAndExpand"
                         Text="20 %"
-                        x:Name="but20Pourcent"
-                        Clicked="button20"/>
+                        />
 
                 </StackLayout>
             </StackLayout>
