@@ -13,6 +13,45 @@ namespace TaxeLibrary.ViewModel
         public event PropertyChangedEventHandler? PropertyChanged;
         private CalculTaxe _cTaxe = new CalculTaxe();
         public bool EntréeTTC {  get; set; }
+        public string PrixEntré
+        {
+            get
+            {
+                if (EntréeTTC)
+                {
+                    return _cTaxe.PrixTTC == 0.0 ? "" : _cTaxe.PrixTTC.ToString();
+                }
+                return _cTaxe.PrixHT == 0.0 ? "" : _cTaxe.PrixHT.ToString();
+            }
+            set
+            {
+                double price;
+                if(double.TryParse(value, out price))
+                {
+                    if (EntréeTTC)
+                    {
+                        _cTaxe.PrixTTC= price;
+                    }
+                    else
+                    {
+                        _cTaxe.PrixHT= price;
+                    }
+                }
+                else
+                {
+                    if (EntréeTTC)
+                    {
+                        _cTaxe.PrixHT = 0.0;
+                    }
+                    else
+                    {
+                        _cTaxe.PrixTTC = 0.0;
+                    }
+                }
+               
+
+            }
+        }
 
         public double TauxTaxe 
         { 

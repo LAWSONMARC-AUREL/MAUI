@@ -16,6 +16,7 @@
                 <Entry     
                     Placeholder="Tapez un prix"
                     HorizontalOptions="FillAndExpand"
+                    Text="{Binding PrixEntré }"
                     />
             </StackLayout>
 

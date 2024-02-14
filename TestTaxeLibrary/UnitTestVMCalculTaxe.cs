@@ -49,6 +49,19 @@ namespace TestTaxeLibrary
             "Lorsque la valeur de TauxTaxe n'est pas modifiée, le setter ne doit pas notifier le changement de la propriété TauxTaxeAffiché");
         }
 
+        [TestMethod]
+        public void TestPrixEntré()
+        {
+            VMCalculTaxe vm = new VMCalculTaxe();
+            vm.PrixEntré = "145,1";
+            Assert.AreEqual("145,1", vm.PrixEntré);
+            vm.PrixEntré = "0.0";
+            Assert.AreEqual("", vm.PrixEntré);
+            vm.PrixEntré = "15,45a";
+            Assert.AreEqual("", vm.PrixEntré);
+        }
+
+
 
 
     }
