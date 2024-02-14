@@ -33,7 +33,7 @@
                 <Label
                     Text="Montant de la taxe :"/>
                 <Label
-                    Text="---"
+                    Text="{Binding Taxe}"
                     />
             </HorizontalStackLayout>
 

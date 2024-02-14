@@ -84,6 +84,13 @@ namespace TaxeLibrary.ViewModel
             PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(member));
         }
 
+        public string Taxe 
+        { get 
+            {
+                return String.Format(CultureInfo.CurrentCulture, "{0:C}", _cTaxe.Taxe);
+
+            }
+        }
 
 
     }
