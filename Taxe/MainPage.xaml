@@ -23,7 +23,8 @@
                 <Label 
                 Text="Comprenant (On – T.T.C) ou non (Off – H.T.) la taxe" VerticalTextAlignment="Center"/>
                 <Switch 
-                    IsToggled="False"
+                    IsToggled="{Binding EntréeTTC}"
+                    
                     />
             </HorizontalStackLayout>
 
