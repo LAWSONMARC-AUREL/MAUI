@@ -41,7 +41,7 @@
                 <Label
                     Text="Montant de la total :"/>
                 <Label
-                    Text="---"
+                    Text="{Binding  PrixAffiché }"
                     />
             </HorizontalStackLayout>
 

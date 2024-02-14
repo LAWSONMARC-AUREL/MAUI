@@ -1,6 +1,7 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.ComponentModel;
+using System.Globalization;
 using System.Linq;
 using System.Runtime.CompilerServices;
 using System.Text;
@@ -13,15 +14,23 @@ namespace TaxeLibrary.ViewModel
         public event PropertyChangedEventHandler? PropertyChanged;
         private CalculTaxe _cTaxe = new CalculTaxe();
         public bool EntréeTTC {  get; set; }
+        public string PrixAffiché 
+        { 
+            get 
+            {
+                return String.Format(CultureInfo.CurrentCulture,"{0:C}", _cTaxe.PrixTTC);
+               //  return _cTaxe.PrixTTC.ToString("c", CultureInfo.CurrentCulture);
+            }
+        }
         public string PrixEntré
         {
             get
             {
                 if (EntréeTTC)
                 {
-                    return _cTaxe.PrixTTC == 0.0 ? "" : _cTaxe.PrixTTC.ToString();
+                    return _cTaxe.PrixTTC == 0.0 ? "" : Math.Round(_cTaxe.PrixTTC, 2).ToString();
                 }
-                return _cTaxe.PrixHT == 0.0 ? "" : _cTaxe.PrixHT.ToString();
+                return _cTaxe.PrixHT == 0.0 ? "" : Math.Round(_cTaxe.PrixHT, 2).ToString();
             }
             set
             {
