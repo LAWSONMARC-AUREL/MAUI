@@ -103,6 +103,7 @@ namespace TestTaxeLibrary
             culture = new CultureInfo("en-US");
             CultureInfo.CurrentCulture = culture;
             Assert.AreEqual(taxeEn, vm.Taxe, "Problème avec le format américain de la taxe");
+
         }
 
 
