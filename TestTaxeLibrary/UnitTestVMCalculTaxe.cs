@@ -12,7 +12,8 @@ namespace TestTaxeLibrary
 {
     [TestClass]
     public class UnitTestVMCalculTaxe
-    {   private SortedSet<string> _properties;
+    {
+        private SortedSet<string> _properties;
 
         [DataTestMethod]
         [DataRow(1.7523, "1,75 %")]
@@ -20,7 +21,7 @@ namespace TestTaxeLibrary
         [DataRow(15.3, "15,30 %")]
         [DataRow(12.99890, "13,00 %")]
 
-        
+
         public void TestTauxTaxe(double taxe, string affichage)
         {
             VMCalculTaxe vm = new VMCalculTaxe();
@@ -96,7 +97,7 @@ namespace TestTaxeLibrary
             Assert.AreEqual(prix, vm.PrixEntré, "Problème avec la propriété PrixEntrée ??");
             // Format Français
 
-            
+
             CultureInfo culture = new CultureInfo("fr-FR");
             CultureInfo.CurrentCulture = culture;
             Assert.AreEqual(taxeFr, vm.Taxe, "Problème avec le format français de la taxe");
@@ -206,5 +207,26 @@ namespace TestTaxeLibrary
             }
         }
 
+        [TestMethod]
+        public void TestCommandTaxe()
+        {
+            VMCalculTaxe vm = new VMCalculTaxe();
+            CommandTaxe command = new CommandTaxe(vm);
+            Random RND = new Random();
+            // tests aléatoires
+            for (int _ = 0; _ < 100; ++_)
+            {
+                double taxe = Math.Round(RND.NextDouble() * 100, 2);
+                command.Execute(taxe.ToString());
+                Assert.IsTrue(Math.Abs(taxe - vm.TauxTaxe) < 1e-7,
+                $"Le taux de la taxe devrait être de {taxe} au lieu de {vm.TauxTaxe}");
+                command.Execute("blablabla");
+                Assert.IsTrue(Math.Abs(taxe - vm.TauxTaxe) < 1e-7,
+                $"Le taux de la taxe ne devrait pas changer en cas de paramètre incorrect");
+                Assert.IsTrue(command.CanExecute(taxe.ToString()), "La méthode CanExecute devrait toujours renvoyer true.");
+            }
+
+
+        }
     }
 }
