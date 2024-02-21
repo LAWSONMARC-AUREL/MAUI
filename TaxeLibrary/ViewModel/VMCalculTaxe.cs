@@ -114,9 +114,11 @@ namespace TaxeLibrary.ViewModel
                 return _cTaxe.TauxTaxe * 100;  
             } 
             set {
-                if (TauxTaxe != value)
+                if (TauxTaxe != value && EntréeTTC)
                 {
+                    double priceTTC=_cTaxe.PrixTTC;
                     _cTaxe.TauxTaxe = value / 100;
+                    _cTaxe.PrixTTC= priceTTC;
                     NotifyPropertyChanged(nameof(TauxTaxeAffiché));
                     NotifyPropertyChanged(nameof(PrixAffiché));
                     NotifyPropertyChanged(nameof(Taxe));

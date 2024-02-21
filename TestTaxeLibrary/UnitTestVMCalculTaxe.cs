@@ -5,6 +5,7 @@ using System.Globalization;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
+using TaxeLibrary;
 using TaxeLibrary.ViewModel;
 
 namespace TestTaxeLibrary
@@ -171,9 +172,39 @@ namespace TestTaxeLibrary
             "Aucune notification ne devrait être lancée quand la propriété n'est pas modifiée");
         }
 
+        [TestMethod]
+        public void TestTauxTaxeUpdate()
+        {
+            VMCalculTaxe vm = new VMCalculTaxe();
+            CalculTaxe c = new CalculTaxe();
+            vm.EntréeTTC = true;
+            // Tests aléatoires
+            Random RND = new Random();
+            for (int _ = 0; _ < 100; ++_)
+            {
+                double taux = RND.NextDouble();
+                double prixEntré = RND.NextDouble() * 1000;
+                vm.TauxTaxe = taux * 100.0;
+                vm.PrixEntré = prixEntré.ToString();
+                // Test des sorties
+                c.TauxTaxe = taux;
+                c.PrixTTC = prixEntré;
+                Assert.AreEqual(string.Format("{0:C}", c.PrixTTC), vm.PrixAffiché,
+                $"Erreur avec un prix TTC de {prixEntré} et un taux de {taux}");
+                Assert.AreEqual(string.Format("{0:C}", c.Taxe), vm.Taxe,
+                $"Erreur avec un prix TTC de {prixEntré} et un taux de {taux}");
 
-
-
+                // Modification du taux
+                taux = RND.NextDouble();
+                vm.TauxTaxe = taux * 100.0;
+                c.TauxTaxe = taux;
+                c.PrixTTC = prixEntré;
+                Assert.AreEqual(string.Format("{0:C}", c.PrixTTC), vm.PrixAffiché,
+                $"Erreur avec un prix TTC de {prixEntré} et un taux de {taux}");
+                Assert.AreEqual(string.Format("{0:C}", c.Taxe), vm.Taxe,
+                $"Erreur avec un prix TTC de {prixEntré} et un taux de {taux}");
+            }
+        }
 
     }
 }
