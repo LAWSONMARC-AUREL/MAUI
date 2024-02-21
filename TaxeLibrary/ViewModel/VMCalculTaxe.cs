@@ -13,7 +13,22 @@ namespace TaxeLibrary.ViewModel
     {
         public event PropertyChangedEventHandler? PropertyChanged;
         private CalculTaxe _cTaxe = new CalculTaxe();
-        public bool EntréeTTC {  get; set; }
+        private bool _entréeTTC;
+        private double _prixEntré;
+        public bool EntréeTTC 
+        {
+            get { return _entréeTTC; }
+            set
+            {
+                if (_entréeTTC != value)
+                {   
+                    
+                    _entréeTTC = value;
+                    NotifyPropertyChanged(nameof(PrixAffiché));
+                    NotifyPropertyChanged(nameof(Taxe));
+                }
+            } 
+        }
         public string PrixAffiché 
         { 
             get 
@@ -33,30 +48,61 @@ namespace TaxeLibrary.ViewModel
                 return _cTaxe.PrixHT == 0.0 ? "" : Math.Round(_cTaxe.PrixHT, 2).ToString();
             }
             set
-            {
+            {   
                 double price;
-                if(double.TryParse(value, out price))
-                {
-                    if (EntréeTTC)
+
+                bool modif = false;
+
+                    if (double.TryParse(value, out price))
                     {
-                        _cTaxe.PrixTTC= price;
+                        if (EntréeTTC)
+                        {
+                            if (price != _cTaxe.PrixTTC)
+                            {
+                                modif = true;
+                                _cTaxe.PrixTTC = price;
+                            }
+                            
+                        }
+                        else
+                        {   if (price != _cTaxe.PrixHT)
+                            {
+                                modif = true;
+                                _cTaxe.PrixHT = price;
+                            }
+                           
+                        }
                     }
                     else
                     {
-                        _cTaxe.PrixHT= price;
-                    }
-                }
-                else
-                {
                     if (EntréeTTC)
-                    {
-                        _cTaxe.PrixHT = 0.0;
+                        {
+                        if (_cTaxe.PrixHT != 0)
+                        {
+                            _cTaxe.PrixHT = 0.0;
+                            modif = true;
+
+                        }
+                        }
+                        else
+                        {
+                        if (_cTaxe.PrixTTC != 0)
+                        {
+                            _cTaxe.PrixTTC = 0.0;
+                            modif = true;
+                        }
+
+                        }
                     }
-                    else
+                    if (modif)
                     {
-                        _cTaxe.PrixTTC = 0.0;
+                        NotifyPropertyChanged(nameof(PrixAffiché));
+                        NotifyPropertyChanged(nameof(Taxe));
+                        NotifyPropertyChanged(nameof(PrixEntré));
                     }
-                }
+                    
+                
+                
                
 
             }
@@ -72,9 +118,12 @@ namespace TaxeLibrary.ViewModel
                 {
                     _cTaxe.TauxTaxe = value / 100;
                     NotifyPropertyChanged(nameof(TauxTaxeAffiché));
+                    NotifyPropertyChanged(nameof(PrixAffiché));
+                    NotifyPropertyChanged(nameof(Taxe));
+
 
                 }
-                
+
             }
         }
         public string TauxTaxeAffiché { get { return String.Format("{0:F2} %", TauxTaxe); } }
