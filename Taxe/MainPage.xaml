@@ -13,20 +13,26 @@
                 <Label 
                     Text="Prix :" VerticalOptions="Center"/>
 
-                <Entry     
-                    Placeholder="Tapez un prix"
-                    HorizontalOptions="FillAndExpand"
-                    Text="{Binding PrixEntré }"
-                    />
+                <Entry 
+                    Placeholder="Tapez un prix" HorizontalOptions="FillAndExpand"
+                    Text="{Binding PrixEntré}"
+                    Keyboard="Numeric"
+                />
             </StackLayout>
 
             <HorizontalStackLayout Spacing="15">
-                <Label 
-                Text="Comprenant (On – T.T.C) ou non (Off – H.T.) la taxe" VerticalTextAlignment="Center"/>
+                <Label Text="Comprenant (On - T.T.C.) ou non (Off - H.T.) la taxe" VerticalTextAlignment="Center">
+                    <Label.WidthRequest>
+                        <OnPlatform x:TypeArguments="x:Double" Default="350">
+                            <On Platform="Android" Value="250"/>
+                        </OnPlatform>
+                    </Label.WidthRequest>
+                </Label>
+
                 <Switch 
                     IsToggled="{Binding EntréeTTC}"
                     
-                    />
+                />
             </HorizontalStackLayout>
 
             <HorizontalStackLayout Spacing="6">
@@ -34,7 +40,7 @@
                     Text="Montant de la taxe :"/>
                 <Label
                     Text="{Binding Taxe}"
-                    />
+                />
             </HorizontalStackLayout>
 
             <HorizontalStackLayout Spacing="6">
@@ -42,7 +48,7 @@
                     Text="Montant de la total :"/>
                 <Label
                     Text="{Binding  PrixAffiché }"
-                    />
+                />
             </HorizontalStackLayout>
 
 
@@ -52,7 +58,7 @@
                         Text="Taux de la taxe (%)"/>
                     <Label 
                         Text="{Binding TauxTaxeAffiché}"
-                        />
+                    />
                 </HorizontalStackLayout>
                 <StackLayout>
                     <Slider 
@@ -60,7 +66,7 @@
                         Minimum="0"
                         Maximum="100"
                         Value="{Binding TauxTaxe}"
-                        />
+                    />
                 </StackLayout>
                 
 
@@ -69,11 +75,16 @@
                     <Button
                          HorizontalOptions="FillAndExpand"
                          Text="15 %"
-                        />
+                         Command="{Binding SetTauxTaxe}"
+                         CommandParameter="15"
+                    />
                     <Button
                          HorizontalOptions="FillAndExpand"
-                        Text="20 %"
-                        />
+                         Text="20 %"
+                         Command="{Binding SetTauxTaxe}"
+                         CommandParameter="20"
+                        
+                    />
 
                 </StackLayout>
             </StackLayout>

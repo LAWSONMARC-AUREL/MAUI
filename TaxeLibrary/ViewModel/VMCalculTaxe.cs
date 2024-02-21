@@ -6,6 +6,7 @@ using System.Linq;
 using System.Runtime.CompilerServices;
 using System.Text;
 using System.Threading.Tasks;
+using System.Windows.Input;
 
 namespace TaxeLibrary.ViewModel
 {
@@ -14,7 +15,7 @@ namespace TaxeLibrary.ViewModel
         public event PropertyChangedEventHandler? PropertyChanged;
         private CalculTaxe _cTaxe = new CalculTaxe();
         private bool _entréeTTC;
-        private double _prixEntré;
+        public  ICommand SetTauxTaxe { get; }
         public bool EntréeTTC 
         {
             get { return _entréeTTC; }
@@ -24,6 +25,14 @@ namespace TaxeLibrary.ViewModel
                 {   
                     
                     _entréeTTC = value;
+                    if (value)
+                    {
+                        _cTaxe.PrixTTC = _cTaxe.PrixHT;
+                    }
+                    else
+                    {
+                        _cTaxe.PrixHT=_cTaxe.PrixTTC;
+                    }
                     NotifyPropertyChanged(nameof(PrixAffiché));
                     NotifyPropertyChanged(nameof(Taxe));
                 }
@@ -126,6 +135,7 @@ namespace TaxeLibrary.ViewModel
                     NotifyPropertyChanged(nameof(TauxTaxeAffiché));
                     NotifyPropertyChanged(nameof(PrixAffiché));
                     NotifyPropertyChanged(nameof(Taxe));
+                    NotifyPropertyChanged(nameof(TauxTaxe));
 
 
                 }
@@ -147,6 +157,9 @@ namespace TaxeLibrary.ViewModel
             }
         }
 
-
+        public VMCalculTaxe()
+        {
+            SetTauxTaxe = new CommandTaxe(this);
+        }
     }
 }
