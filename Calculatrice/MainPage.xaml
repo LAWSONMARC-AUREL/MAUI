@@ -3,34 +3,54 @@
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
              x:Class="Calculatrice.MainPage">
 
-    <ScrollView>
-        <VerticalStackLayout
-            Padding="30,0"
-            Spacing="25">
-            <Image
-                Source="dotnet_bot.png"
-                HeightRequest="185"
-                Aspect="AspectFit"
-                SemanticProperties.Description="dot net bot in a race car number eight" />
+    <ScrollView Padding="8">
+        
+        <Grid RowSpacing="10" ColumnSpacing="10" BackgroundColor="Gray" Padding="10" >
+            <Grid.RowDefinitions>
+                <RowDefinition  Height="2*"></RowDefinition>
+                <RowDefinition></RowDefinition>
+                <RowDefinition></RowDefinition>
+                <RowDefinition></RowDefinition>
+                <RowDefinition></RowDefinition>
+                <RowDefinition></RowDefinition>
+                <RowDefinition></RowDefinition>
+            </Grid.RowDefinitions>
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition></ColumnDefinition>
+                <ColumnDefinition></ColumnDefinition>
+                <ColumnDefinition></ColumnDefinition>
+                <ColumnDefinition></ColumnDefinition>
+            </Grid.ColumnDefinitions>
 
-            <Label
-                Text="Hello, World!"
-                Style="{StaticResource Headline}"
-                SemanticProperties.HeadingLevel="Level1" />
+            <Label Grid.Row="0" Grid.ColumnSpan="4"  Text="Label" VerticalOptions="Center" HorizontalOptions="Center"/>
+            <Label Grid.Row="1" Grid.ColumnSpan="4"  Text="Label" VerticalOptions="Center" HorizontalOptions="Center"/>
+            
+            <Button Grid.Row="2" Grid.Column="0" Text="7"/>
+            <Button Grid.Row="2" Grid.Column="1" Text="8"/>
+            <Button Grid.Row="2" Grid.Column="2" Text="9"/>
+            <Button Grid.Row="2" Grid.Column="3" Text="/"/>
 
-            <Label
-                Text="Welcome to &#10;.NET Multi-platform App UI"
-                Style="{StaticResource SubHeadline}"
-                SemanticProperties.HeadingLevel="Level2"
-                SemanticProperties.Description="Welcome to dot net Multi platform App U I" />
+            <Button Grid.Row="3" Grid.Column="0" Text="4"/>
+            <Button Grid.Row="3" Grid.Column="1" Text="5"/>
+            <Button Grid.Row="3" Grid.Column="2" Text="6"/>
+            <Button Grid.Row="3" Grid.Column="3" Text="*"/>
 
-            <Button
-                x:Name="CounterBtn"
-                Text="Click me" 
-                SemanticProperties.Hint="Counts the number of times you click"
-                Clicked="OnCounterClicked"
-                HorizontalOptions="Fill" />
-        </VerticalStackLayout>
+            <Button Grid.Row="4" Grid.Column="0" Text="1"/>
+            <Button Grid.Row="4" Grid.Column="1" Text="2"/>
+            <Button Grid.Row="4" Grid.Column="2" Text="3"/>
+            <Button Grid.Row="4" Grid.Column="3" Text="-"/>
+
+            <Button Grid.Row="5" Grid.ColumnSpan="3" Grid.Column="0" Text="0"/>
+            <Button Grid.Row="5" Grid.Column="3" Text="+"/>
+
+            <Button Grid.Row="6" Grid.Column="0" Text="c"/>
+            <Button Grid.Row="6" Grid.ColumnSpan="3" Grid.Column="1" Text="="/>
+
+
+
+
+        </Grid>
+        
     </ScrollView>
 
 </ContentPage>
