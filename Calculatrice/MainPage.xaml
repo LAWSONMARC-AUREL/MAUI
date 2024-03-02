@@ -4,19 +4,30 @@
              x:Class="Calculatrice.MainPage">
 <ContentPage.Resources>
         <ResourceDictionary>
-            <Style TargetType="Button" x:Key="StyleChiffre">
-                <Setter Property="BackgroundColor"  Value="White"/>
-                <Setter Property="FontAttributes"   Value="Bold"/>
-                <Setter Property="TextColor"        Value="Black"/>
+            <Style TargetType="Button" x:Key="StyleTouche" >
                 <Setter Property="FontSize"         Value="Large"/>
+                <Setter Property="FontAttributes"   Value="Bold"/>
                 <Setter Property="CornerRadius"     Value="15"/>
+                <Setter Property="TextColor"        Value="Black"/>
+            </Style>
+            <Style TargetType="Button" x:Key="StyleChiffre" BasedOn="{StaticResource StyleTouche}">
+                <Setter Property="BackgroundColor"  Value="White"/>
+               
+            </Style>
+            <Style TargetType="Button" x:Key="StyleOperateur" BasedOn="{StaticResource StyleTouche}">
+                <Setter Property="BackgroundColor" Value="Orange"/>
+               
+            </Style>
+            <Style TargetType="Label">
+                <Setter Property="HorizontalOptions" Value="FillAndExpand" />
+                <Setter Property="VerticalOptions"   Value="FillAndExpand"/>
 
             </Style>
         </ResourceDictionary>
 
 </ContentPage.Resources>
 
-    <ScrollView Padding="8">
+    <ScrollView>
         
         <Grid RowSpacing="10" ColumnSpacing="10" BackgroundColor="Gray" Padding="10" >
             <Grid.RowDefinitions>
@@ -35,29 +46,29 @@
                 <ColumnDefinition></ColumnDefinition>
             </Grid.ColumnDefinitions>
 
-            <Label Grid.Row="0" Grid.ColumnSpan="4"  Text="Label" VerticalOptions="Center" HorizontalOptions="Center"/>
-            <Label Grid.Row="1" Grid.ColumnSpan="4"  Text="Label" VerticalOptions="Center" HorizontalOptions="Center"/>
+            <Label Grid.Row="0" Grid.ColumnSpan="4"   BackgroundColor="Black" />
+            <Label Grid.Row="1" Grid.ColumnSpan="4" BackgroundColor="LightGrey" Text="0" />
 
             <Button Style="{StaticResource StyleChiffre }" Grid.Row="2" Grid.Column="0" Text="7"/>
             <Button Style="{StaticResource StyleChiffre }" Grid.Row="2" Grid.Column="1" Text="8"/>
             <Button Style="{StaticResource StyleChiffre }" Grid.Row="2" Grid.Column="2" Text="9"/>
-            <Button Grid.Row="2" Grid.Column="3" Text="/"/>
+            <Button Style="{StaticResource StyleOperateur}" Grid.Row="2" Grid.Column="3" Text="/"/>
 
             <Button Style="{StaticResource StyleChiffre }" Grid.Row="3" Grid.Column="0" Text="4"/>
             <Button Style="{StaticResource StyleChiffre }" Grid.Row="3" Grid.Column="1" Text="5"/>
             <Button Style="{StaticResource StyleChiffre }" Grid.Row="3" Grid.Column="2" Text="6"/>
-            <Button Grid.Row="3" Grid.Column="3" Text="*"/>
+            <Button Style="{StaticResource StyleOperateur}" Grid.Row="3" Grid.Column="3" Text="*"/>
 
             <Button Style="{StaticResource StyleChiffre }" Grid.Row="4" Grid.Column="0" Text="1"/>
             <Button Style="{StaticResource StyleChiffre }" Grid.Row="4" Grid.Column="1" Text="2"/>
             <Button Style="{StaticResource StyleChiffre }" Grid.Row="4" Grid.Column="2" Text="3"/>
-            <Button Grid.Row="4" Grid.Column="3" Text="-"/>
+            <Button Style="{StaticResource StyleOperateur}" Grid.Row="4" Grid.Column="3" Text="-"/>
 
             <Button Style="{StaticResource StyleChiffre }" Grid.Row="5" Grid.ColumnSpan="3" Grid.Column="0" Text="0"/>
-            <Button Grid.Row="5" Grid.Column="3" Text="+"/>
+            <Button Style="{StaticResource StyleOperateur}" Grid.Row="5" Grid.Column="3" Text="+"/>
 
-            <Button Grid.Row="6" Grid.Column="0" Text="c"/>
-            <Button Grid.Row="6" Grid.ColumnSpan="3" Grid.Column="1" Text="="/>
+            <Button Grid.Row="6" Grid.Column="0" Text="c" Style="{StaticResource StyleTouche}"/>
+            <Button Style="{StaticResource StyleOperateur}" Grid.Row="6" Grid.ColumnSpan="3" Grid.Column="1" Text="="/>
 
 
 
