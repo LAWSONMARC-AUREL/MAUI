@@ -2,6 +2,19 @@
 <ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
              x:Class="Calculatrice.MainPage">
+<ContentPage.Resources>
+        <ResourceDictionary>
+            <Style TargetType="Button" x:Key="StyleChiffre">
+                <Setter Property="BackgroundColor"  Value="White"/>
+                <Setter Property="FontAttributes"   Value="Bold"/>
+                <Setter Property="TextColor"        Value="Black"/>
+                <Setter Property="FontSize"         Value="Large"/>
+                <Setter Property="CornerRadius"     Value="15"/>
+
+            </Style>
+        </ResourceDictionary>
+
+</ContentPage.Resources>
 
     <ScrollView Padding="8">
         
@@ -24,23 +37,23 @@
 
             <Label Grid.Row="0" Grid.ColumnSpan="4"  Text="Label" VerticalOptions="Center" HorizontalOptions="Center"/>
             <Label Grid.Row="1" Grid.ColumnSpan="4"  Text="Label" VerticalOptions="Center" HorizontalOptions="Center"/>
-            
-            <Button Grid.Row="2" Grid.Column="0" Text="7"/>
-            <Button Grid.Row="2" Grid.Column="1" Text="8"/>
-            <Button Grid.Row="2" Grid.Column="2" Text="9"/>
+
+            <Button Style="{StaticResource StyleChiffre }" Grid.Row="2" Grid.Column="0" Text="7"/>
+            <Button Style="{StaticResource StyleChiffre }" Grid.Row="2" Grid.Column="1" Text="8"/>
+            <Button Style="{StaticResource StyleChiffre }" Grid.Row="2" Grid.Column="2" Text="9"/>
             <Button Grid.Row="2" Grid.Column="3" Text="/"/>
 
-            <Button Grid.Row="3" Grid.Column="0" Text="4"/>
-            <Button Grid.Row="3" Grid.Column="1" Text="5"/>
-            <Button Grid.Row="3" Grid.Column="2" Text="6"/>
+            <Button Style="{StaticResource StyleChiffre }" Grid.Row="3" Grid.Column="0" Text="4"/>
+            <Button Style="{StaticResource StyleChiffre }" Grid.Row="3" Grid.Column="1" Text="5"/>
+            <Button Style="{StaticResource StyleChiffre }" Grid.Row="3" Grid.Column="2" Text="6"/>
             <Button Grid.Row="3" Grid.Column="3" Text="*"/>
 
-            <Button Grid.Row="4" Grid.Column="0" Text="1"/>
-            <Button Grid.Row="4" Grid.Column="1" Text="2"/>
-            <Button Grid.Row="4" Grid.Column="2" Text="3"/>
+            <Button Style="{StaticResource StyleChiffre }" Grid.Row="4" Grid.Column="0" Text="1"/>
+            <Button Style="{StaticResource StyleChiffre }" Grid.Row="4" Grid.Column="1" Text="2"/>
+            <Button Style="{StaticResource StyleChiffre }" Grid.Row="4" Grid.Column="2" Text="3"/>
             <Button Grid.Row="4" Grid.Column="3" Text="-"/>
 
-            <Button Grid.Row="5" Grid.ColumnSpan="3" Grid.Column="0" Text="0"/>
+            <Button Style="{StaticResource StyleChiffre }" Grid.Row="5" Grid.ColumnSpan="3" Grid.Column="0" Text="0"/>
             <Button Grid.Row="5" Grid.Column="3" Text="+"/>
 
             <Button Grid.Row="6" Grid.Column="0" Text="c"/>
