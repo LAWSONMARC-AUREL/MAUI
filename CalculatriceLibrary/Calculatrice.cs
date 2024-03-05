@@ -19,7 +19,7 @@ namespace CalculatriceLibrary
         {
             dictionary = new Dictionary<Opération, string>
             {
-                { Opération.ADDITIONNNER, "+"},
+                { Opération.ADDITIONNER, "+"},
                 { Opération.SOUSTRAIRE, "-"},
                 { Opération.MULTIPLIER, "*"},
                 { Opération.DIVISER, "/"}
@@ -78,13 +78,26 @@ namespace CalculatriceLibrary
             _unique_0 = true;
         }
 
+        public void AddOpérateur(Opération opération)
+        {
+            _unique_0 = false;
+            if (_opérateur)
+            {
+                Opérations = Opérations.Remove(Opérations.Length - 1);
+
+            }
+            Opérations += dictionary[opération];
+            _opérateur = true;
+            
+        }
+
 
         
     }
 
     public enum Opération
     {
-        ADDITIONNNER,
+        ADDITIONNER,
         SOUSTRAIRE,
         MULTIPLIER,
         DIVISER
