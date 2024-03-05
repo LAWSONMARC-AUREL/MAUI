@@ -11,7 +11,11 @@ Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "TaxeLibrary", "TaxeLibrary\
 EndProject
 Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "TestTaxeLibrary", "TestTaxeLibrary\TestTaxeLibrary.csproj", "{294F14DA-C0AD-485E-8271-ED898E78D232}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Calculatrice", "Calculatrice\Calculatrice.csproj", "{ACD1EDAA-041A-4461-93EB-9C0E3A0199BC}"
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "Calculatrice", "Calculatrice\Calculatrice.csproj", "{ACD1EDAA-041A-4461-93EB-9C0E3A0199BC}"
+EndProject
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "CalculatriceLibrary", "CalculatriceLibrary\CalculatriceLibrary.csproj", "{4303ECAC-0D81-429D-9C18-5C2724A2DA46}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "TestCalculatrice", "TestCalculatrice\TestCalculatrice.csproj", "{01ECB303-57CC-4134-836B-AFA04AB3D82D}"
 EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
@@ -45,6 +49,14 @@ Global
 		{ACD1EDAA-041A-4461-93EB-9C0E3A0199BC}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{ACD1EDAA-041A-4461-93EB-9C0E3A0199BC}.Release|Any CPU.Build.0 = Release|Any CPU
 		{ACD1EDAA-041A-4461-93EB-9C0E3A0199BC}.Release|Any CPU.Deploy.0 = Release|Any CPU
+		{4303ECAC-0D81-429D-9C18-5C2724A2DA46}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{4303ECAC-0D81-429D-9C18-5C2724A2DA46}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{4303ECAC-0D81-429D-9C18-5C2724A2DA46}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{4303ECAC-0D81-429D-9C18-5C2724A2DA46}.Release|Any CPU.Build.0 = Release|Any CPU
+		{01ECB303-57CC-4134-836B-AFA04AB3D82D}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{01ECB303-57CC-4134-836B-AFA04AB3D82D}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{01ECB303-57CC-4134-836B-AFA04AB3D82D}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{01ECB303-57CC-4134-836B-AFA04AB3D82D}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE
