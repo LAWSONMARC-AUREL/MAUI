@@ -1,13 +1,19 @@
 ﻿<?xml version="1.0" encoding="utf-8" ?>
 <ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:local="clr-namespace:Calculatrice.ViewModel;assembly=Calculatrice"
              x:Class="Calculatrice.MainPage">
-<ContentPage.Resources>
+    <ContentPage.BindingContext>
+        <local:VMCalculatrice/>
+    </ContentPage.BindingContext>
+    <ContentPage.Resources>
         <ResourceDictionary>
             <Style TargetType="Button" x:Key="StyleTouche" >
                 <Setter Property="FontSize"         Value="Large"/>
                 <Setter Property="FontAttributes"   Value="Bold"/>
                 <Setter Property="CornerRadius"     Value="15"/>
+                <Setter Property="BackgroundColor" Value="DarkGrey"/>
+
                 <Setter Property="TextColor"        Value="Black"/>
             </Style>
             <Style TargetType="Button" x:Key="StyleChiffre" BasedOn="{StaticResource StyleTouche}">
@@ -46,8 +52,8 @@
                 <ColumnDefinition></ColumnDefinition>
             </Grid.ColumnDefinitions>
 
-            <Label Grid.Row="0" Grid.ColumnSpan="4"   BackgroundColor="Black" />
-            <Label Grid.Row="1" Grid.ColumnSpan="4" BackgroundColor="LightGrey" Text="0" />
+            <Label Grid.Row="0" Grid.ColumnSpan="4"   BackgroundColor="Black"  Text="{Binding Résultat}" />
+            <Label Grid.Row="1" Grid.ColumnSpan="4" BackgroundColor="LightGrey" Text="{Binding  Opérations}" />
 
             <Button Style="{StaticResource StyleChiffre }" Grid.Row="2" Grid.Column="0" Text="7"/>
             <Button Style="{StaticResource StyleChiffre }" Grid.Row="2" Grid.Column="1" Text="8"/>

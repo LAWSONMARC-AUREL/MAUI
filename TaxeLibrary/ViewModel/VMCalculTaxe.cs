@@ -56,7 +56,7 @@ namespace TaxeLibrary.ViewModel
                 }
                 return _cTaxe.PrixHT == 0.0 ? "" : Math.Round(_cTaxe.PrixHT, 2).ToString();
             }
-            set
+           set
             {   
                 double price;
 

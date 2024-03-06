@@ -1,0 +1,83 @@
+﻿using CalculatriceLibrary;
+using System;
+using System.Collections.Generic;
+using System.ComponentModel;
+using System.Linq;
+using System.Runtime.CompilerServices;
+using System.Text;
+using System.Threading.Tasks;
+using System.Windows.Input;
+using static System.Runtime.InteropServices.JavaScript.JSType;
+using Calc = CalculatriceLibrary.Calculatrice;
+
+namespace Calculatrice.ViewModel
+{
+    public class VMCalculatrice : INotifyPropertyChanged
+    {
+        public event PropertyChangedEventHandler? PropertyChanged;
+        private Calc _calc = new Calc();
+        public double Résultat 
+        {
+            get
+            {
+                return _calc.Résultat;
+            }
+        }
+        public string Opérations 
+        {
+            get
+            {
+                return _calc.Opérations;
+            } 
+        }
+
+        public ICommand AddDigitCommand { get; set; }
+        public ICommand AddOperateurCommand {  get; set; }
+
+
+
+        private void NotifyPropertyChanged([CallerMemberName] string prop = "")
+        {
+            PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(prop));
+        }
+
+        private void AddDigit(int digit)
+        {
+            if(_calc.AddDigit(digit))
+            {
+                NotifyPropertyChanged(nameof(Opérations));
+                NotifyPropertyChanged(nameof(Résultat));
+            }
+        }
+
+        private void addOperator(string @operator)
+        {
+            Opération opération=Opération.ADDITIONNER;
+            switch (@operator)
+            {
+                case "+":
+                    break;
+                case "-":
+                    opération=Opération.SOUSTRAIRE; 
+                    break;
+                case "*":
+                    opération = Opération.MULTIPLIER;
+                    break;
+                case "/":
+                    opération = Opération.DIVISER;
+                    break;
+
+            }
+            _calc.AddOpérateur(opération);
+            NotifyPropertyChanged(nameof(Opérations));
+        }
+
+        public VMCalculatrice()
+        {
+            AddDigitCommand = new Command<int>(AddDigit);
+            AddOperateurCommand = new Command<string>(addOperator);
+
+        }
+
+    }
+}
