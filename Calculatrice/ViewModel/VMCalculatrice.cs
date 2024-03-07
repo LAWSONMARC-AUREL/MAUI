@@ -34,6 +34,8 @@ namespace Calculatrice.ViewModel
         public ICommand AddDigitCommand { get; set; }
         public ICommand AddOperateurCommand {  get; set; }
 
+        public ICommand ResetCommand { get; set; }
+
 
 
         private void NotifyPropertyChanged([CallerMemberName] string prop = "")
@@ -72,10 +74,19 @@ namespace Calculatrice.ViewModel
             NotifyPropertyChanged(nameof(Opérations));
         }
 
+        private void reset()
+        {
+            _calc.Reset();
+            NotifyPropertyChanged(nameof(Opérations));
+            NotifyPropertyChanged(nameof(Résultat));
+
+        }
+
         public VMCalculatrice()
         {
             AddDigitCommand = new Command<int>(AddDigit);
             AddOperateurCommand = new Command<string>(addOperator);
+            ResetCommand = new Command(reset);
 
         }
 

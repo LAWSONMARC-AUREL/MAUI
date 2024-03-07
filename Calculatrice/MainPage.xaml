@@ -121,7 +121,7 @@
                     Command="{Binding AddOperateurCommand}"
                     CommandParameter="+"/>
 
-            <Button Grid.Row="6" Grid.Column="0" Text="c" Style="{StaticResource StyleTouche}"/>
+            <Button Grid.Row="6" Grid.Column="0" Text="c" Style="{StaticResource StyleTouche}" Command="{Binding ResetCommand}"/>
             <Button Style="{StaticResource StyleOperateur}" Grid.Row="6" Grid.ColumnSpan="3" Grid.Column="1" Text="="/>
 
 
