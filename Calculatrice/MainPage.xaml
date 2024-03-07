@@ -27,6 +27,8 @@
             <Style TargetType="Label">
                 <Setter Property="HorizontalOptions" Value="FillAndExpand" />
                 <Setter Property="VerticalOptions"   Value="FillAndExpand"/>
+                <Setter Property="HorizontalTextAlignment" Value="End"/>
+                <Setter Property="FontSize" Value="Large"/>
 
             </Style>
         </ResourceDictionary>
@@ -52,8 +54,8 @@
                 <ColumnDefinition></ColumnDefinition>
             </Grid.ColumnDefinitions>
 
-            <Label Grid.Row="0" Grid.ColumnSpan="4"   BackgroundColor="Black"  Text="{Binding Résultat}" TextColor="YellowGreen"  FontFamily="" HorizontalTextAlignment="End" FontSize="Large" />
-            <Label Grid.Row="1" Grid.ColumnSpan="4" BackgroundColor="LightGrey" Text="{Binding  Opérations}" />
+            <Label Grid.Row="0" Grid.ColumnSpan="4"   BackgroundColor="Black"  Text="{Binding Opérations}" TextColor="YellowGreen"  FontFamily=""/>
+            <Label Grid.Row="1" Grid.ColumnSpan="4" BackgroundColor="LightGrey" Text="{Binding  Résultat}" />
 
             <Button Style="{StaticResource StyleChiffre }" Grid.Row="2" Grid.Column="0" Text="7" Command="{Binding AddDigitCommand}">
                 <Button.CommandParameter>
@@ -122,7 +124,7 @@
                     CommandParameter="+"/>
 
             <Button Grid.Row="6" Grid.Column="0" Text="c" Style="{StaticResource StyleTouche}" Command="{Binding ResetCommand}"/>
-            <Button Style="{StaticResource StyleOperateur}" Grid.Row="6" Grid.ColumnSpan="3" Grid.Column="1" Text="="/>
+            <Button Style="{StaticResource StyleOperateur}" Grid.Row="6" Grid.ColumnSpan="3" Grid.Column="1" Text="=" Command="{Binding CurrentCommand}"/>
 
 
 

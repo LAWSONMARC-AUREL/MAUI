@@ -91,6 +91,14 @@ namespace CalculatriceLibrary
             
         }
 
+        public void currentCalcul()
+        {
+            Opérations = Résultat.ToString();
+            Opérations= Opérations.Replace(",", ".");
+            Résultat=0;
+
+        }
+
 
         
     }

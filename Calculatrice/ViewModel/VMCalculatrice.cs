@@ -35,6 +35,7 @@ namespace Calculatrice.ViewModel
         public ICommand AddOperateurCommand {  get; set; }
 
         public ICommand ResetCommand { get; set; }
+        public ICommand CurrentCommand { get; set; }
 
 
 
@@ -82,12 +83,21 @@ namespace Calculatrice.ViewModel
 
         }
 
+        private void current()
+        {
+            _calc.currentCalcul();
+            NotifyPropertyChanged(nameof(Opérations));
+            NotifyPropertyChanged(nameof(Résultat));
+
+
+        }
+
         public VMCalculatrice()
         {
             AddDigitCommand = new Command<int>(AddDigit);
             AddOperateurCommand = new Command<string>(addOperator);
             ResetCommand = new Command(reset);
-
+            CurrentCommand = new Command(current);
         }
 
     }
