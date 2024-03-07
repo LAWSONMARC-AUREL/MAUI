@@ -52,26 +52,74 @@
                 <ColumnDefinition></ColumnDefinition>
             </Grid.ColumnDefinitions>
 
-            <Label Grid.Row="0" Grid.ColumnSpan="4"   BackgroundColor="Black"  Text="{Binding Résultat}" />
+            <Label Grid.Row="0" Grid.ColumnSpan="4"   BackgroundColor="Black"  Text="{Binding Résultat}" TextColor="YellowGreen"  FontFamily="" HorizontalTextAlignment="End" FontSize="Large" />
             <Label Grid.Row="1" Grid.ColumnSpan="4" BackgroundColor="LightGrey" Text="{Binding  Opérations}" />
 
-            <Button Style="{StaticResource StyleChiffre }" Grid.Row="2" Grid.Column="0" Text="7"/>
-            <Button Style="{StaticResource StyleChiffre }" Grid.Row="2" Grid.Column="1" Text="8"/>
-            <Button Style="{StaticResource StyleChiffre }" Grid.Row="2" Grid.Column="2" Text="9"/>
-            <Button Style="{StaticResource StyleOperateur}" Grid.Row="2" Grid.Column="3" Text="/"/>
+            <Button Style="{StaticResource StyleChiffre }" Grid.Row="2" Grid.Column="0" Text="7" Command="{Binding AddDigitCommand}">
+                <Button.CommandParameter>
+                    <x:Int32>7</x:Int32>
+                </Button.CommandParameter>
+            </Button>
+            <Button Style="{StaticResource StyleChiffre }" Grid.Row="2" Grid.Column="1" Text="8" Command="{Binding AddDigitCommand}">
+                <Button.CommandParameter>
+                    <x:Int32>8</x:Int32>
+                </Button.CommandParameter>
+            </Button>
+            <Button Style="{StaticResource StyleChiffre }" Grid.Row="2" Grid.Column="2" Text="9" Command="{Binding AddDigitCommand}">
+                <Button.CommandParameter>
+                    <x:Int32>9</x:Int32>
+                </Button.CommandParameter>
+            </Button>
+            <Button Style="{StaticResource StyleOperateur}" Grid.Row="2" Grid.Column="3" Text="/" 
+                    Command="{Binding AddOperateurCommand}"
+                    CommandParameter="/"/>
 
-            <Button Style="{StaticResource StyleChiffre }" Grid.Row="3" Grid.Column="0" Text="4"/>
-            <Button Style="{StaticResource StyleChiffre }" Grid.Row="3" Grid.Column="1" Text="5"/>
-            <Button Style="{StaticResource StyleChiffre }" Grid.Row="3" Grid.Column="2" Text="6"/>
-            <Button Style="{StaticResource StyleOperateur}" Grid.Row="3" Grid.Column="3" Text="*"/>
+            <Button Style="{StaticResource StyleChiffre }" Grid.Row="3" Grid.Column="0" Text="4" Command="{Binding AddDigitCommand}">
+                <Button.CommandParameter>
+                    <x:Int32>4</x:Int32>
+                </Button.CommandParameter>
+            </Button>
+            <Button Style="{StaticResource StyleChiffre }" Grid.Row="3" Grid.Column="1" Text="5" Command="{Binding AddDigitCommand}">
+                <Button.CommandParameter>
+                    <x:Int32>5</x:Int32>
+                </Button.CommandParameter>
+            </Button>
+            <Button Style="{StaticResource StyleChiffre }" Grid.Row="3" Grid.Column="2" Text="6" Command="{Binding AddDigitCommand}">
+                <Button.CommandParameter>
+                    <x:Int32>6</x:Int32>
+                </Button.CommandParameter>
+            </Button>
+            <Button Style="{StaticResource StyleOperateur}" Grid.Row="3" Grid.Column="3" Text="*"
+                    Command="{Binding AddOperateurCommand}"
+                    CommandParameter="*"/>
 
-            <Button Style="{StaticResource StyleChiffre }" Grid.Row="4" Grid.Column="0" Text="1"/>
-            <Button Style="{StaticResource StyleChiffre }" Grid.Row="4" Grid.Column="1" Text="2"/>
-            <Button Style="{StaticResource StyleChiffre }" Grid.Row="4" Grid.Column="2" Text="3"/>
-            <Button Style="{StaticResource StyleOperateur}" Grid.Row="4" Grid.Column="3" Text="-"/>
+            <Button Style="{StaticResource StyleChiffre }" Grid.Row="4" Grid.Column="0" Text="1" Command="{Binding AddDigitCommand}">
+                <Button.CommandParameter>
+                    <x:Int32>1</x:Int32>
+                </Button.CommandParameter>
+            </Button>
+            <Button Style="{StaticResource StyleChiffre }" Grid.Row="4" Grid.Column="1" Text="2" Command="{Binding AddDigitCommand}">
+                <Button.CommandParameter>
+                    <x:Int32>2</x:Int32>
+                </Button.CommandParameter>
+            </Button>
+            <Button Style="{StaticResource StyleChiffre }" Grid.Row="4" Grid.Column="2" Text="3" Command="{Binding AddDigitCommand}">
+                <Button.CommandParameter>
+                    <x:Int32>3</x:Int32>
+                </Button.CommandParameter>
+            </Button>
+            <Button Style="{StaticResource StyleOperateur}" Grid.Row="4" Grid.Column="3" Text="-"
+                    Command="{Binding AddOperateurCommand}"
+                    CommandParameter="-"/>
 
-            <Button Style="{StaticResource StyleChiffre }" Grid.Row="5" Grid.ColumnSpan="3" Grid.Column="0" Text="0"/>
-            <Button Style="{StaticResource StyleOperateur}" Grid.Row="5" Grid.Column="3" Text="+"/>
+            <Button Style="{StaticResource StyleChiffre }" Grid.Row="5" Grid.ColumnSpan="3" Grid.Column="0" Text="0" Command="{Binding AddDigitCommand}">
+                <Button.CommandParameter>
+                    <x:Int32>0</x:Int32>
+                </Button.CommandParameter>
+            </Button>
+            <Button Style="{StaticResource StyleOperateur}" Grid.Row="5" Grid.Column="3" Text="+"
+                    Command="{Binding AddOperateurCommand}"
+                    CommandParameter="+"/>
 
             <Button Grid.Row="6" Grid.Column="0" Text="c" Style="{StaticResource StyleTouche}"/>
             <Button Style="{StaticResource StyleOperateur}" Grid.Row="6" Grid.ColumnSpan="3" Grid.Column="1" Text="="/>
