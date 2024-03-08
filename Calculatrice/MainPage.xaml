@@ -13,27 +13,24 @@
                 <Setter Property="FontAttributes"   Value="Bold"/>
                 <Setter Property="CornerRadius"     Value="15"/>
                 <Setter Property="BackgroundColor" Value="DarkGrey"/>
-
+                <Setter Property="FontFamily" Value="digit"/>
                 <Setter Property="TextColor"        Value="Black"/>
             </Style>
             <Style TargetType="Button" x:Key="StyleChiffre" BasedOn="{StaticResource StyleTouche}">
                 <Setter Property="BackgroundColor"  Value="White"/>
-               
             </Style>
+            
             <Style TargetType="Button" x:Key="StyleOperateur" BasedOn="{StaticResource StyleTouche}">
                 <Setter Property="BackgroundColor" Value="Orange"/>
                
             </Style>
             <Style TargetType="Label">
-                <Setter Property="HorizontalOptions" Value="FillAndExpand" />
+                <Setter Property="HorizontalOptions" Value="FillAndExpand"/>
                 <Setter Property="VerticalOptions"   Value="FillAndExpand"/>
-                <Setter Property="HorizontalTextAlignment" Value="End"/>
-                <Setter Property="FontSize" Value="Large"/>
-
             </Style>
         </ResourceDictionary>
-
-</ContentPage.Resources>
+        <local:ConvertStringToInt x:Key="StringToInt"/>
+    </ContentPage.Resources>
 
     <ScrollView>
         
@@ -54,71 +51,89 @@
                 <ColumnDefinition></ColumnDefinition>
             </Grid.ColumnDefinitions>
 
-            <Label Grid.Row="0" Grid.ColumnSpan="4"   BackgroundColor="Black"  Text="{Binding Opérations}" TextColor="YellowGreen"  FontFamily=""/>
-            <Label Grid.Row="1" Grid.ColumnSpan="4" BackgroundColor="LightGrey" Text="{Binding  Résultat}" />
+            <Label Grid.Row="0" Grid.ColumnSpan="4" BackgroundColor="Black"  Text="{Binding Opérations}" TextColor="YellowGreen"  FontSize="60"  HorizontalTextAlignment="End" FontFamily="digit"/>
+            <Label Grid.Row="1" Grid.ColumnSpan="4" BackgroundColor="LightGrey" Text="{Binding  Résultat}" FontSize="100"  HorizontalTextAlignment="End" FontFamily="digit"/>
 
-            <Button Style="{StaticResource StyleChiffre }" Grid.Row="2" Grid.Column="0" Text="7" Command="{Binding AddDigitCommand}">
-                <Button.CommandParameter>
+            <Button Style="{StaticResource StyleChiffre }" Grid.Row="2" Grid.Column="0" Text="7" Command="{Binding AddDigitCommand}"
+                    CommandParameter="{Binding Source={RelativeSource Mode=Self},
+                                       Converter={StaticResource Key=StringToInt},
+                                       Path=Text}"
+            />
+            <!--
+                 <Button.CommandParameter>
                     <x:Int32>7</x:Int32>
-                </Button.CommandParameter>
-            </Button>
-            <Button Style="{StaticResource StyleChiffre }" Grid.Row="2" Grid.Column="1" Text="8" Command="{Binding AddDigitCommand}">
-                <Button.CommandParameter>
-                    <x:Int32>8</x:Int32>
-                </Button.CommandParameter>
-            </Button>
-            <Button Style="{StaticResource StyleChiffre }" Grid.Row="2" Grid.Column="2" Text="9" Command="{Binding AddDigitCommand}">
-                <Button.CommandParameter>
-                    <x:Int32>9</x:Int32>
-                </Button.CommandParameter>
-            </Button>
+                 </Button.CommandParameter>
+                </Button>
+                -->
+            <Button Style="{StaticResource StyleChiffre }" Grid.Row="2" Grid.Column="1" Text="8" Command="{Binding AddDigitCommand}"
+                    CommandParameter="{Binding Source={RelativeSource Mode=Self},
+                   Converter={StaticResource Key=StringToInt},
+                   Path=Text}" 
+            />
+
+
+            <Button Style="{StaticResource StyleChiffre }" Grid.Row="2" Grid.Column="2" Text="9" Command="{Binding AddDigitCommand}"
+                    CommandParameter="{Binding Source={RelativeSource Mode=Self},
+                   Converter={StaticResource Key=StringToInt},
+                   Path=Text}"
+            />
+
             <Button Style="{StaticResource StyleOperateur}" Grid.Row="2" Grid.Column="3" Text="/" 
                     Command="{Binding AddOperateurCommand}"
                     CommandParameter="/"/>
 
-            <Button Style="{StaticResource StyleChiffre }" Grid.Row="3" Grid.Column="0" Text="4" Command="{Binding AddDigitCommand}">
-                <Button.CommandParameter>
-                    <x:Int32>4</x:Int32>
-                </Button.CommandParameter>
-            </Button>
-            <Button Style="{StaticResource StyleChiffre }" Grid.Row="3" Grid.Column="1" Text="5" Command="{Binding AddDigitCommand}">
-                <Button.CommandParameter>
-                    <x:Int32>5</x:Int32>
-                </Button.CommandParameter>
-            </Button>
-            <Button Style="{StaticResource StyleChiffre }" Grid.Row="3" Grid.Column="2" Text="6" Command="{Binding AddDigitCommand}">
-                <Button.CommandParameter>
-                    <x:Int32>6</x:Int32>
-                </Button.CommandParameter>
-            </Button>
+            <Button Style="{StaticResource StyleChiffre }" Grid.Row="3" Grid.Column="0" Text="4" Command="{Binding AddDigitCommand}"
+                    CommandParameter="{Binding Source={RelativeSource Mode=Self},
+                    Converter={StaticResource Key=StringToInt},
+                    Path=Text}"
+            />
+
+
+            <Button Style="{StaticResource StyleChiffre }" Grid.Row="3" Grid.Column="1" Text="5" Command="{Binding AddDigitCommand}"
+                    CommandParameter="{Binding Source={RelativeSource Mode=Self},
+                    Converter={StaticResource Key=StringToInt},
+                    Path=Text}"
+            />
+
+            <Button Style="{StaticResource StyleChiffre }" Grid.Row="3" Grid.Column="2" Text="6" Command="{Binding AddDigitCommand}"
+                    CommandParameter="{Binding Source={RelativeSource Mode=Self},
+                    Converter={StaticResource Key=StringToInt},
+                    Path=Text}"/>
+                    
+
             <Button Style="{StaticResource StyleOperateur}" Grid.Row="3" Grid.Column="3" Text="*"
                     Command="{Binding AddOperateurCommand}"
                     CommandParameter="*"/>
 
-            <Button Style="{StaticResource StyleChiffre }" Grid.Row="4" Grid.Column="0" Text="1" Command="{Binding AddDigitCommand}">
-                <Button.CommandParameter>
-                    <x:Int32>1</x:Int32>
-                </Button.CommandParameter>
-            </Button>
-            <Button Style="{StaticResource StyleChiffre }" Grid.Row="4" Grid.Column="1" Text="2" Command="{Binding AddDigitCommand}">
-                <Button.CommandParameter>
-                    <x:Int32>2</x:Int32>
-                </Button.CommandParameter>
-            </Button>
-            <Button Style="{StaticResource StyleChiffre }" Grid.Row="4" Grid.Column="2" Text="3" Command="{Binding AddDigitCommand}">
-                <Button.CommandParameter>
-                    <x:Int32>3</x:Int32>
-                </Button.CommandParameter>
-            </Button>
+            <Button Style="{StaticResource StyleChiffre }" Grid.Row="4" Grid.Column="0" Text="1" Command="{Binding AddDigitCommand}"
+                    CommandParameter="{Binding Source={RelativeSource Mode=Self},
+                   Converter={StaticResource Key=StringToInt},
+                   Path=Text}"
+            />
+
+            <Button Style="{StaticResource StyleChiffre }" Grid.Row="4" Grid.Column="1" Text="2" Command="{Binding AddDigitCommand}"
+                    CommandParameter="{Binding Source={RelativeSource Mode=Self},
+                    Converter={StaticResource Key=StringToInt},
+                    Path=Text}"
+            />
+
+            <Button Style="{StaticResource StyleChiffre }" Grid.Row="4" Grid.Column="2" Text="3" Command="{Binding AddDigitCommand}"
+                    CommandParameter="{Binding Source={RelativeSource Mode=Self},
+                    Converter={StaticResource Key=StringToInt},
+                    Path=Text}"
+            />
+
             <Button Style="{StaticResource StyleOperateur}" Grid.Row="4" Grid.Column="3" Text="-"
                     Command="{Binding AddOperateurCommand}"
                     CommandParameter="-"/>
 
-            <Button Style="{StaticResource StyleChiffre }" Grid.Row="5" Grid.ColumnSpan="3" Grid.Column="0" Text="0" Command="{Binding AddDigitCommand}">
-                <Button.CommandParameter>
-                    <x:Int32>0</x:Int32>
-                </Button.CommandParameter>
-            </Button>
+            <Button Style="{StaticResource StyleChiffre }" Grid.Row="5" Grid.ColumnSpan="3" Grid.Column="0" Text="0" Command="{Binding AddDigitCommand}"
+                    CommandParameter="{Binding Source={RelativeSource Mode=Self},
+                    Converter={StaticResource Key=StringToInt},
+                    Path=Text}"
+            />
+                    
+
             <Button Style="{StaticResource StyleOperateur}" Grid.Row="5" Grid.Column="3" Text="+"
                     Command="{Binding AddOperateurCommand}"
                     CommandParameter="+"/>

@@ -2,6 +2,7 @@
 using System;
 using System.Collections.Generic;
 using System.ComponentModel;
+using System.Globalization;
 using System.Linq;
 using System.Runtime.CompilerServices;
 using System.Text;
@@ -100,5 +101,27 @@ namespace Calculatrice.ViewModel
             CurrentCommand = new Command(current);
         }
 
+
+        
+
+    }
+    public class ConvertStringToInt : IValueConverter
+    {
+        public object? Convert(object? value, Type targetType, object? parameter, CultureInfo culture)
+        {
+            if (value is string str && int.TryParse(str, culture, out int res))
+            {
+                return res;
+            }
+            return null;
+        }
+        public object? ConvertBack(object? value, Type targetType, object? parameter, CultureInfo culture)
+        {
+            if (value is int res)
+            {
+                return res.ToString(culture);
+            }
+            return null;
+        }
     }
 }

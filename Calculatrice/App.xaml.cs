@@ -1,4 +1,5 @@
-﻿namespace Calculatrice
+﻿[assembly: ExportFont("digital-7.ttf" , Alias ="digit")]
+namespace Calculatrice
 {
     public partial class App : Application
     {
@@ -6,7 +7,7 @@
         {
             InitializeComponent();
 
-            MainPage = new AppShell();
+            MainPage = new MainPage();
         }
     }
 }
