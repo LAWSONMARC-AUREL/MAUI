@@ -79,7 +79,7 @@ namespace Fichier.Model
 
         private IList<Citation>? citations;
 
-        private IList<Citation> Citations
+        public IList<Citation> Citations
         {
             get
             {
