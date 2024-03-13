@@ -95,8 +95,10 @@ namespace CalculatriceLibrary
         {
             Opérations = Résultat.ToString();
             Opérations= Opérations.Replace(",", ".");
-            Résultat=0;
-
+            if (Résultat==0)
+            {
+                _unique_0 = true;
+            }
         }
 
 
