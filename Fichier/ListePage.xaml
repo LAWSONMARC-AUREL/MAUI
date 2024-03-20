@@ -4,9 +4,18 @@
              x:Class="Fichier.ListePage"
              Title="Citations">
     <StackLayout Padding="10" Spacing="10">
-        <ListView HorizontalOptions="FillAndExpand" VerticalOptions="FillAndExpand"
-                  x:Name="LstCitations"/>
+        <ListView HorizontalOptions="FillAndExpand"
+                  VerticalOptions="FillAndExpand"
+                  x:Name="LstCitations" BackgroundColor="LightGray">
+            <ListView.ItemTemplate>
+                <DataTemplate>
+                    <TextCell Text="{Binding Texte}"
+                        Detail="{Binding Auteur}"/>
+                </DataTemplate>
+            </ListView.ItemTemplate>
+        </ListView>
         <Button Text="Ajouter une citation" HorizontalOptions="FillAndExpand"
                 x:Name="BtnAddCitation"/>
-    </StackLayout>
+    </StackLayout>
+
 </ContentPage>

@@ -14,11 +14,13 @@
                     HorizontalOptions="FillAndExpand" Margin="20"
                     Text="Chargement des citations en cours..."
                     IsEnabled="False"
-                    x:Name="BtnDisplay"/>
+                    x:Name="BtnDisplay"
+                    Clicked="BtnDisplay_ClickedAsync"/>
             <Label Text="Application développée par M-A.L, (c) 2024"
                    HorizontalOptions="End" FontAttributes="Italic"
                    Margin="10, 0, 0, 0"/>
-        </StackLayout>
+        </StackLayout>
+
     </ScrollView>
 
 </ContentPage>
