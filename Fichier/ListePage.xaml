@@ -17,5 +17,7 @@
         <Button Text="Ajouter une citation" HorizontalOptions="FillAndExpand"
                 x:Name="BtnAddCitation"/>
     </StackLayout>
+    
+    
 
 </ContentPage>

@@ -97,7 +97,10 @@ namespace Fichier.Model
             foreach(Citation quote in __data)
             {
                 citations.Add(quote);
+                
+
             }
+            Thread.Sleep(5_000);
         }
     }
 }
