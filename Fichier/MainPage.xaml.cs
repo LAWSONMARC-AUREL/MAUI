@@ -11,9 +11,10 @@ namespace Fichier
             InitializeComponent();
         }
 
-        protected async override void OnAppearing()
+        protected override void OnAppearing()
         {
-            base.OnAppearing();
+            /*
+             base.OnAppearing();
             this.IsBusy = true;
             int? count = await Task<int?>.Run(() =>
             {
@@ -24,12 +25,19 @@ namespace Fichier
             BtnDisplay.IsEnabled = true;
             BtnDisplay.Text = "Afficher les citations";
             this.IsBusy = false;
+            */
+            initCitations.Init(this);
         }
 
 
         private async void BtnDisplay_ClickedAsync(object sender, EventArgs e)
         {
             
+            await this.Navigation.PushAsync(new ListePage());
+        }
+
+        public async void DisplayListePage()
+        {
             await this.Navigation.PushAsync(new ListePage());
         }
 
