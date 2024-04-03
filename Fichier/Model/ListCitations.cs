@@ -2,6 +2,7 @@
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
+using System.Text.Json;
 using System.Threading.Tasks;
 
 namespace Fichier.Model
@@ -101,6 +102,16 @@ namespace Fichier.Model
 
             }
             Thread.Sleep(5_000);
+        }
+
+        public string SaveToJson()
+        {
+            return JsonSerializer.Serialize(citations);
+        }
+
+        public void  LoadFromJson(string jsonsquote)
+        {
+            citations=JsonSerializer.Deserialize<List<Citation>>(jsonsquote);
         }
     }
 }

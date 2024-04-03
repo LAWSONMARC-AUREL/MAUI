@@ -12,4 +12,6 @@ namespace Fichier.Model
         public string Texte {  get; set; }
 
     }
+
+
 }

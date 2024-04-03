@@ -1,4 +1,5 @@
 ﻿using Fichier.Model;
+using Java.Net;
 using System;
 using System.Collections.Generic;
 using System.Collections.ObjectModel;
@@ -10,6 +11,8 @@ namespace Fichier.ViewModel
 {
     public class VMListCitations
     {
+        private const string FILENAME= "citations.json";
+        private readonly string filenamePath;
         private readonly ListCitations listCitations = new ListCitations();
         private ObservableCollection<VMCitation>? vmList = null;
         public IList<VMCitation > ListCitations 
@@ -26,6 +29,22 @@ namespace Fichier.ViewModel
                 }
                 return vmList;
             }
+
+        }
+
+        public VMListCitations(string filenamePath)
+        {
+            this.filenamePath = Path.Combine(filenamePath, FILENAME);
+        }
+
+        public void Save()
+        {
+            File.WriteAllText(filenamePath,listCitations.SaveToJson());
+        }
+
+        public void Load()
+        {
+
         }
     }
 }
